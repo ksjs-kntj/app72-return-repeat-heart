@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>app72-return-repeat-heart</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 16px; }
+    p { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>app72-return-repeat-heart</h1>
+  <p>引数を受け取り、「💕◯◯💕」に加工して return → ディスプレイに並べる練習です 💕</p>
+
+  <button id="btn">加工して表示</button>
+  <p id="result">ここに表示されます</p>
+
+  <script>
+    // ==================================================
+    // app72-return-repeat-heart / script
+    // 目的：引数を受け取り、💕で囲んでから return → ディスプレイに並べる
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義 ---------------------------*/
+    // TODO: 引数を受け取り、💕で囲んで出荷する関数を作る
+    const materialFunc = (materialValue) => {
+      // ハートを追加した文字列
+      const hertTextValue = `💕${materialValue}💕`;
+      // 材料を出荷
+      return hertTextValue;
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    // TODO: 関数を呼び出して戻り値を受け取り、ディスプレイに並べる関数を作る
+    const mainFunc = () => {
+      // 呼び出してメインテキストと合体
+      const combineTextValue = materialFunc("テストだよ⑥");
+      // 表示
+      resultEl.textContent = combineTextValue;
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたらメイン処理を実行する
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
